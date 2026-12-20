@@ -20,12 +20,6 @@ input[type=file]{font-size:16px}
 @media(max-width:360px){article .line{flex-direction:column}#legend{width:100%}form .line{flex-wrap:wrap;gap:0}form h2{margin:0}}
 }
 #adminOpen{background:transparent;color:#315c49;border:1px solid #bbcdbf;width:auto;display:block;margin:18px auto;font-size:15px;padding:10px 20px}
-#adminGate{border:0;border-radius:20px;padding:0;width:min(92%,390px);color:#103e30}
-#adminGate::backdrop{background:#092d27ad}
-#adminGate form{margin:0;border:none}
-#adminCancel{background:#eef4f0;color:#174432}
-#pin{text-align:center;letter-spacing:.4em;font-size:20px}
-#pinError{color:#ad380b;font-size:14px;min-height:22px}
 </style>
 <header><div>△ ACTE ’27</div><span>2–3 มกราคม 2570 · ยะลา</span></header>
 <main><aside><section><small style="color:#ffda81;letter-spacing:2px">ANDALUS × TORIQ</small><h1>Andalus Camping<br><em>×</em> Toriq Exercise</h1>2–3 มกราคม 2570<br>The View Park Cafe &amp; Pool Villa ยะลา<a class="action" href="#form">ลงทะเบียนครอบครัว ↓</a></section><a href="#posterView" id="view"><img id="poster" alt="เปิดโปสเตอร์กิจกรรมและ QR พร้อมเพย์"></a></aside>
@@ -39,7 +33,7 @@ input[type=file]{font-size:16px}
 <details><summary>ดู QR พร้อมเพย์จากโปสเตอร์ · 700 บาท</summary><div id="qr"><img id="pay" alt="พร้อมเพย์"></div><small>ตรวจสอบชื่อผู้รับและยอดเงินก่อนโอนทุกครั้ง</small></details>
 <label>สลิปโอนเงิน<input type="file" id="file" accept="image/jpeg,image/png"></label><small>JPG หรือ PNG ไม่เกิน 5 MB</small><hr>
 <small>ผู้จัดใช้ข้อมูลเพื่อติดต่อและตรวจสอบการสมัคร หน้าเว็บแสดงเฉพาะยอดรวม</small><button id="send">ยืนยันการสมัคร →</button><p role="status" id="msg"></p></form><button type="button" id="adminOpen">เข้าสู่หน้าแอดมิน</button></div></main>
-<dialog id="adminGate" aria-labelledby="adminTitle"><form id="adminLogin"><h2 id="adminTitle">เข้าสู่หน้าแอดมิน</h2><small>สำหรับเจ้าของระบบ กรุณาใช้บัญชี Google ที่มีสิทธิ์ตรวจสลิป</small><label>รหัสแอดมิน 6 หลัก<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required autofocus></label><p id="pinError" role="alert"></p><button type="submit">เข้าสู่ระบบ</button><button id="adminCancel" type="button">ยกเลิก</button></form></dialog>
+
 <dialog id="posterView" style="width:min(96%,600px);border:0;border-radius:20px"><button onclick="this.parentNode.close()">ปิดโปสเตอร์ ×</button><img id="full" alt="โปสเตอร์ฉบับเต็ม"></dialog>
 <script src="poster.js"></script><script>
 const api='https://script.google.com/macros/s/AKfycbySc0GoU-EtmlD5duPOmU-7uT41IoiezP7hPpHolqUc0fyW1N4Y7d92AxxqkiKpN6j-/exec', $=id=>document.getElementById(id), form=$('form'), colors=['#10553e','#38979b','#ec792e','#f7bf37'],labels=['ชาย','หญิง','เด็ก','ยังไม่ระบุ'];
@@ -69,18 +63,5 @@ let result=await fetch(api,{method:'POST',body:JSON.stringify({uid,name:$('prefi
 if(await result.json()!==true)throw Error();
 form.reset();update();msg.textContent='✓ ลงทะเบียนสำเร็จ รวม '+(1+sum(n))+' คน • รหัส '+uid.slice(0,8).toUpperCase();uid=crypto.randomUUID();refresh()
 }catch{msg.textContent='ยังยืนยันผลไม่ได้ กรุณาลองส่งซ้ำในหน้านี้'}finally{$('send').disabled=false}}
-const gate=$('adminGate'),login=$('adminLogin'),pin=$('pin');
-$('adminOpen').onclick=()=>gate.showModal();
-$('adminCancel').onclick=()=>gate.close();
-gate.onclose=()=>{login.reset();$('pinError').textContent=''};
-login.onsubmit=async e=>{
- e.preventDefault();
- const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pin.value));
- const digest=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
- if(!gate.open)return;
- if(digest!=='8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92'){
- $('pinError').textContent='รหัสไม่ถูกต้อง กรุณาลองอีกครั้ง';pin.value='';pin.focus();return}
- gate.close();
- location.assign('https://script.google.com/a/macros/kbyala.ac.th/s/AKfycbw_-E1QCR_OuvIxqiGBisTgRBKN0_FaZCjlpycWV1WULGurkyh5-q8lks_VAQVpd8U_/exec');
-};
+$('adminOpen').onclick=()=>location.assign('https://script.google.com/macros/s/AKfycbygYq9C8Jieh-jWoT7x59bdv8DIQPNkHQrl9SsFi4ntqU-nXKqYqOfp1VgN3VFFmd2E/exec?v=4');
 </script></html>
