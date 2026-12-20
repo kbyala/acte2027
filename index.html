@@ -28,8 +28,8 @@ input[type=file]{font-size:16px}
 <label>เบอร์ติดต่อ<input id="phone" type="tel" autocomplete="tel" required placeholder="08X XXX XXXX" inputmode="tel"></label><hr>
 <b>จำนวนผู้ติดตาม</b><br><small>ไม่รวมผู้สมัครหลัก 1 คน นับเด็กแยกจากชายและหญิง</small>
 <div id="nums"></div><div id="sum"></div>
-<details><summary>ดู QR พร้อมเพย์จากโปสเตอร์ · 700 บาท</summary><div id="qr"><img id="pay" alt="พร้อมเพย์"></div><small>ใช้มือถือเครื่องเดียว สามารถจับภาพหน้าจอ QR แล้วเลือกรูปในแอปธนาคารได้หากรองรับ ตรวจสอบชื่อผู้รับและยอดเงินก่อนโอนทุกครั้ง</small></details>
-<label>สลิปโอนเงิน <small>• ไม่บังคับ</small><input type="file" id="file" accept="image/jpeg,image/png"></label><small>JPG หรือ PNG ไม่เกิน 5 MB</small><hr>
+<details><summary>ดู QR พร้อมเพย์จากโปสเตอร์ · 700 บาท</summary><div id="qr"><img id="pay" alt="พร้อมเพย์"></div><small>ตรวจสอบชื่อผู้รับและยอดเงินก่อนโอนทุกครั้ง</small></details>
+<label>สลิปโอนเงิน<input type="file" id="file" accept="image/jpeg,image/png"></label><small>JPG หรือ PNG ไม่เกิน 5 MB</small><hr>
 <small>ผู้จัดใช้ข้อมูลเพื่อติดต่อและตรวจสอบการสมัคร หน้าเว็บแสดงเฉพาะยอดรวม</small><button id="send">ยืนยันการสมัคร →</button><p role="status" id="msg"></p></form></div></main>
 <dialog id="posterView" style="width:min(96%,600px);border:0;border-radius:20px"><button onclick="this.parentNode.close()">ปิดโปสเตอร์ ×</button><img id="full" alt="โปสเตอร์ฉบับเต็ม"></dialog>
 <script src="poster.js"></script><script>
